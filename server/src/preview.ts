@@ -184,7 +184,9 @@ function handle(req: http.IncomingMessage, res: http.ServerResponse): void {
 
 /** The HMR half: Vite, Next and the rest push reloads over a websocket. */
 function upgrade(req: http.IncomingMessage, socket: Duplex, head: Buffer): void {
-  const refuse = (line: string) => socket.end(`HTTP/1.1 ${line}\r\nconnection: close\r\n\r\n`);
+  const refuse = (line: string): void => {
+    socket.end(`HTTP/1.1 ${line}\r\nconnection: close\r\n\r\n`);
+  };
   if (!isAuthedHeader(req.headers.cookie)) return refuse("401 Unauthorized");
   const port = targetOf(req);
   if (!port) return refuse("409 Conflict");
