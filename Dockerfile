@@ -28,7 +28,7 @@ COPY --from=ghcr.io/astral-sh/uv:0.12.1 /uv /uvx /usr/local/bin/
 
 # Pinned to the SDK version in server/package.json. @latest was frozen by the
 # layer cache, so the CLI and the in-process SDK drifted apart.
-RUN npm install -g @earendil-works/pi-coding-agent@1.4.0
+RUN npm install -g @earendil-works/pi-coding-agent@1.10.0
 
 COPY package.json package-lock.json* ./
 COPY server/package.json server/
