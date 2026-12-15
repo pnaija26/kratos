@@ -96,7 +96,11 @@ export function PreviewPanel({ sessionId, onClose }: { sessionId: string; onClos
   };
 
   // Built here: the server does not reliably know the hostname you reached it on.
-  const origin = status?.port ? `${window.location.protocol}//${window.location.hostname}:${status.port}` : null;
+  // On this machine the listener is reached directly; elsewhere, through the
+  // proxy that publishes it (PREVIEW_PUBLIC_PORT), when there is one.
+  const local = ["localhost", "127.0.0.1", "[::1]"].includes(window.location.hostname);
+  const previewPort = status?.port ? (!local && status.publicPort) || status.port : null;
+  const origin = previewPort ? `${window.location.protocol}//${window.location.hostname}:${previewPort}` : null;
   const src =
     origin && target
       ? `${origin}/__kratos_preview/open?port=${target.port}&path=${encodeURIComponent(target.path)}`
@@ -249,7 +253,7 @@ export function PreviewPanel({ sessionId, onClose }: { sessionId: string; onClos
                 Anything listening on <span className="font-mono">localhost</span> or{" "}
                 <span className="font-mono">0.0.0.0</span> on the Kratos host can be previewed; pick{" "}
                 <em>Other port…</em> if it is not listed. Previews are served from port{" "}
-                <span className="font-mono">{status.port}</span>, which this browser has to be able to
+                <span className="font-mono">{previewPort}</span>, which this browser has to be able to
                 reach the same way it reaches the portal.
               </p>
             </>
