@@ -21,6 +21,9 @@ services:
       # building them. Defaults to PORT+1; 0 turns previews off. Must be reachable
       # from your browser the same way the portal is.
       PREVIEW_PORT: ${PREVIEW_PORT:-}
+      # Set when a proxy (Tailscale Serve, say) publishes previews to other
+      # machines on a different port than PREVIEW_PORT.
+      PREVIEW_PUBLIC_PORT: ${PREVIEW_PUBLIC_PORT:-}
       PORTAL_PASSWORD: ${PORTAL_PASSWORD:?set PORTAL_PASSWORD in .env}
       # Keeps logins valid across restarts; generate with: openssl rand -hex 32
       PORTAL_SECRET: ${PORTAL_SECRET:-}

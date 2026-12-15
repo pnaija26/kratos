@@ -29,6 +29,13 @@ const RAW = process.env.PREVIEW_PORT?.trim();
 /** "0" or "off" turns previews off; empty means the port after the portal's. */
 const PREVIEW_PORT = RAW === "0" || RAW === "off" ? null : Number(RAW || PORTAL_PORT + 1);
 
+/**
+ * The port browsers on other machines reach previews on, when a proxy in front
+ * (Tailscale Serve, say) publishes them on a different port than PREVIEW_PORT.
+ */
+const PUBLIC_RAW = Number(process.env.PREVIEW_PUBLIC_PORT?.trim() || "");
+const PREVIEW_PUBLIC_PORT = Number.isInteger(PUBLIC_RAW) && PUBLIC_RAW >= 1 && PUBLIC_RAW <= 65535 ? PUBLIC_RAW : null;
+
 const TARGET_COOKIE = "kratos_preview_port";
 const ENTRY = "/__kratos_preview/open";
 /** Resolves to both families; Node tries each, so ::1-only servers are found too. */
@@ -339,6 +346,7 @@ export function previewRouter(): Router {
   router.get("/preview", async (_req, res) => {
     res.json({
       port: listening?.port ?? null,
+      publicPort: listening ? PREVIEW_PUBLIC_PORT : null,
       secure: listening?.secure ?? false,
       error: failure,
       servers: await discover(),

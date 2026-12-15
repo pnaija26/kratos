@@ -928,6 +928,8 @@ export interface AuditEntry {
 export interface PreviewStatus {
   /** The preview listener's port, or null when it is off or failed to start. */
   port: number | null;
+  /** Where other machines reach the listener, when a proxy publishes it elsewhere. */
+  publicPort: number | null;
   secure: boolean;
   error: string | null;
   servers: { port: number; status: number; title: string | null }[];
