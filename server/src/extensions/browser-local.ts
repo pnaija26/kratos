@@ -75,6 +75,11 @@ export function start(): void {
     "--no-default-browser-check",
   ];
   if (!process.env.DISPLAY) args.push("--headless=new");
+  // Chromium refuses to start as root with its sandbox on, and the portal's
+  // container runs as root. The image ships chromium for the agent's `look`
+  // command, so without this the local browser shows as available and then
+  // exits at once.
+  if (process.getuid?.() === 0) args.push("--no-sandbox");
 
   child = spawn(binary, args, { detached: false, stdio: "ignore" });
   child.on("exit", () => (child = null));
